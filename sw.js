@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-kheti-hisab-offline-v3';
+const CACHE_NAME = 'daily-kheti-hisab-offline-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -1,12 +1,8 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "io.github.maashaktiappstudio.twa",
-      "sha256_cert_fingerprints": [
-        "B7:AA:C8:AF:44:C7:8F:98:34:7E:C1:BF:6E:1A:63:AE:DD:58:76:E0:5E:40:24:45:8D:4E:42:C9:A3:43:56:22"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.daily_hisab_income_expense_debt_led_seven.twa",
+        "sha256_cert_fingerprints": ["07:64:10:25:29:A4:73:28:7D:53:46:B6:51:E7:E3:29:28:0F:F9:9F:ED:58:CA:1B:EE:9B:35:95:41:3B:EE:DF"]
+      }
+    }]

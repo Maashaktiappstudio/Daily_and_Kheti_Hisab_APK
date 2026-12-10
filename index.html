@@ -1546,50 +1546,45 @@
                                     <div class="card-header" style="border-bottom-color:#a7f3d0;">
                                         <div>
                                             <div class="card-title" style="color:#065f46;">📗 Google Sheet ઓનલાઈન સિંક (Cloud Sync)</div>
-                                            <div class="card-subtitle">પગલું ૧: કોરી Google Sheet ની લિંક પેસ્ટ કરી સેવ કરો &rarr; પગલું ૨: Apps Script કોડ કોપી કરો</div>
+                                            <div class="card-subtitle">પગલું ૧: નીચેનો Apps Script કોડ કોપી કરી તમારી Google Sheet માં Deploy કરો &rarr; પગલું ૨: Web App URL (.../exec) પેસ્ટ કરો</div>
                                         </div>
-                                        <span id="gsheet-status-badge" class="gsheet-status-badge">⚪ લિંક સેવ નથી</span>
+                                        <span id="gsheet-status-badge" class="gsheet-status-badge">⚪ URL સેવ નથી</span>
+                                    </div>
+
+                                    <div class="script-guide-box" style="margin-bottom:8px;">
+                                        <div style="background:#f0fdf4; padding:7px 9px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; border-bottom:1px solid #d1fae5;">
+                                            <span style="font-size:11.5px; font-weight:700; color:#065f46;">પગલું ૧: Apps Script કોડ કોપી કરી તમારી Google Sheet માં મૂકો</span>
+                                            <button type="button" class="btn btn-income btn-sm" onclick="copyAppsScriptCode()">📋 Apps Script કોડ કોપી કરો</button>
+                                        </div>
+                                        <div style="padding:7px 9px; font-size:11px; color:#1e293b;">
+                                            <ol style="padding-left:15px; display:flex; flex-direction:column; gap:2px; line-height:1.35; margin-bottom:5px;">
+                                                <li>તમારી Google Sheet માં <strong>Extensions &gt; Apps Script</strong> ખોલો, જૂનો કોડ કાઢી આ કોડ પેસ્ટ કરી <strong>Save</strong> કરો. (આ એક જ કોડથી <strong>Daily Hisab</strong> અને <strong>Kheti Hisab</strong> બંનેનો ડેટા એકસાથે Google Sheet માં સેવ અને રિસ્ટોર થશે).</li>
+                                                <li><strong>Deploy &gt; New deployment &gt; Web app</strong> (Who has access: <strong>Anyone</strong>) પસંદ કરી <strong>Deploy</strong> દબાવો.</li>
+                                                <li>ત્યાંથી મળતી <strong>Web app URL (.../exec)</strong> નીચેના ખાનામાં પેસ્ટ કરી <strong>"URL સેવ કરો"</strong> દબાવો.</li>
+                                            </ol>
+                                            <textarea id="apps-script-textarea" class="script-code-textarea" readonly></textarea>
+                                        </div>
                                     </div>
 
                                     <div class="form-group" style="margin-bottom:6px;">
-                                        <label for="gsheet-url-input">પગલું ૧: કોરી Google Sheet ની લિંક (અથવા Web App URL) પેસ્ટ કરો:</label>
+                                        <label for="gsheet-url-input">પગલું ૨: Deploy કરેલી Web App URL (.../exec) પેસ્ટ કરો:</label>
                                         <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                                            <input type="text" id="gsheet-url-input" style="flex:1; min-width:200px;" placeholder="https://docs.google.com/spreadsheets/d/... અથવા .../exec">
-                                            <button type="button" class="btn btn-primary btn-sm" onclick="saveGSheetSettings()">💾 લિંક સેવ કરો</button>
+                                            <input type="text" id="gsheet-url-input" style="flex:1; min-width:200px;" placeholder="https://script.google.com/macros/s/.../exec">
+                                            <button type="button" class="btn btn-primary btn-sm" onclick="saveGSheetSettings()">💾 URL સેવ કરો</button>
                                         </div>
                                     </div>
 
-                                    <!-- Step 2: Revealed AFTER pasting & saving a Google Sheet link -->
-                                    <div id="gsheet-step2-container" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed #6ee7b7;">
-                                        <div id="gsheet-link-guidance-box" style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:7px 9px; border-radius:8px; font-size:11px; margin-bottom:7px; display:none;"></div>
+                                    <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; border:1px solid #d1fae5; padding:6px 9px; border-radius:8px;">
+                                        <label for="gsheet-autosync-toggle" style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0; font-size:11.5px; color:#065f46;">
+                                            <input type="checkbox" id="gsheet-autosync-toggle" style="width:14px; height:14px; accent-color:#059669; cursor:pointer;">
+                                            <span>🔄 ઓટો-સિંક ચાલુ રાખો (નવી એન્ટ્રી આપમેળે Sheet માં સેવ થશે)</span>
+                                        </label>
+                                    </div>
 
-                                        <div class="script-guide-box" style="margin-bottom:8px;">
-                                            <div style="background:#f0fdf4; padding:7px 9px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; border-bottom:1px solid #d1fae5;">
-                                                <span style="font-size:11.5px; font-weight:700; color:#065f46;">પગલું ૨: નીચેનો Apps Script કોડ કોપી કરી તમારી Sheet માં મૂકો</span>
-                                                <button type="button" class="btn btn-income btn-sm" onclick="copyAppsScriptCode()">📋 Apps Script કોડ કોપી કરો</button>
-                                            </div>
-                                            <div style="padding:7px 9px; font-size:11px; color:#1e293b;">
-                                                <ol style="padding-left:15px; display:flex; flex-direction:column; gap:2px; line-height:1.35; margin-bottom:5px;">
-                                                    <li>તમારી Google Sheet માં <strong>Extensions &gt; Apps Script</strong> ખોલો, જૂનો કોડ કાઢી આ કોડ પેસ્ટ કરી <strong>Save</strong> કરો. (આ એક જ કોડથી <strong>Daily Hisab</strong> અને <strong>Kheti Hisab</strong> બંનેનો ડેટા એકસાથે Google Sheet માં સેવ અને રિસ્ટોર થશે).</li>
-                                                    <li><strong>Deploy &gt; New deployment &gt; Web app</strong> (Who has access: <strong>Anyone</strong>) પસંદ કરી <strong>Deploy</strong> દબાવો.</li>
-                                                    <li>ત્યાંથી મળતી <strong>Web app URL (.../exec)</strong> ઉપરના ખાનામાં પેસ્ટ કરી ફરી <strong>"લિંક સેવ કરો"</strong> દબાવો.</li>
-                                                </ol>
-                                                <textarea id="apps-script-textarea" class="script-code-textarea" readonly></textarea>
-                                            </div>
-                                        </div>
-
-                                        <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; border:1px solid #d1fae5; padding:6px 9px; border-radius:8px;">
-                                            <label for="gsheet-autosync-toggle" style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0; font-size:11.5px; color:#065f46;">
-                                                <input type="checkbox" id="gsheet-autosync-toggle" style="width:14px; height:14px; accent-color:#059669; cursor:pointer;">
-                                                <span>🔄 ઓટો-સિંક ચાલુ રાખો (નવી એન્ટ્રી આપમેળે Sheet માં સેવ થશે)</span>
-                                            </label>
-                                        </div>
-
-                                        <div class="gsheet-actions-grid">
-                                            <button type="button" id="btn-gsheet-push" class="btn btn-income btn-sm" onclick="pushToGoogleSheet(false)">☁️ Sheet માં મોકલો (Push)</button>
-                                            <button type="button" id="btn-gsheet-pull" class="btn btn-secondary btn-sm" onclick="pullFromGoogleSheet()">📥 Sheet માંથી લાવો (Pull)</button>
-                                            <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearGSheetLink()">🗑️ લિંક કાઢો</button>
-                                        </div>
+                                    <div class="gsheet-actions-grid">
+                                        <button type="button" id="btn-gsheet-push" class="btn btn-income btn-sm" onclick="pushToGoogleSheet(false)">☁️ Sheet માં મોકલો (Push)</button>
+                                        <button type="button" id="btn-gsheet-pull" class="btn btn-secondary btn-sm" onclick="pullFromGoogleSheet()">📥 Sheet માંથી લાવો (Pull)</button>
+                                        <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearGSheetLink()">🗑️ URL કાઢો</button>
                                     </div>
                                 </div>
 
@@ -3835,11 +3830,10 @@
             };
 
             // =========================================================
-            // GOOGLE SHEET SYNC (STEP 1 LINK -> STEP 2 APPS SCRIPT CODE)
+            // GOOGLE SHEET SYNC (STEP 1 COPY APPS SCRIPT -> STEP 2 WEB APP URL)
             // =========================================================
             function loadGSheetSettings() {
                 gsheetUrl = localStorage.getItem(GSHEET_URL_KEY) || '';
-                gsheetRawLink = localStorage.getItem(GSHEET_SHEETLINK_KEY) || gsheetUrl;
                 gsheetAutoSync = localStorage.getItem(GSHEET_AUTOSYNC_KEY) === 'true';
 
                 const scriptBox = document.getElementById('apps-script-textarea');
@@ -3847,7 +3841,7 @@
 
                 const urlInput = document.getElementById('gsheet-url-input');
                 const toggle = document.getElementById('gsheet-autosync-toggle');
-                if (urlInput) urlInput.value = gsheetRawLink;
+                if (urlInput) urlInput.value = gsheetUrl;
                 if (toggle) {
                     toggle.checked = gsheetAutoSync;
                     toggle.addEventListener('change', function() {
@@ -3863,57 +3857,31 @@
             window.saveGSheetSettings = function() {
                 const raw = (document.getElementById('gsheet-url-input')?.value || '').trim();
                 if (!raw) {
-                    showToast('કૃપા કરીને પહેલા Google Sheet ની લિંક પેસ્ટ કરો.', 'error');
+                    showToast('કૃપા કરીને પહેલા Deploy કરેલી Web App URL (.../exec) પેસ્ટ કરો.', 'error');
+                    return;
+                }
+                if (!raw.includes('script.google.com') || !raw.includes('/exec')) {
+                    showToast('કૃપા કરીને સાચી Web App URL (.../exec) પેસ્ટ કરો.', 'error');
                     return;
                 }
 
-                gsheetRawLink = raw;
-                localStorage.setItem(GSHEET_SHEETLINK_KEY, raw);
-
-                if (raw.includes('script.google.com') && raw.includes('/exec')) {
-                    gsheetUrl = raw;
-                    localStorage.setItem(GSHEET_URL_KEY, raw);
-                    showToast('✅ Web App URL સેવ થઈ ગઈ! હવે સિંક કરી શકાય છે.', 'success');
-                } else {
-                    gsheetUrl = '';
-                    localStorage.removeItem(GSHEET_URL_KEY);
-                    showToast('📋 Sheet લિંક સેવ થઈ! હવે નીચેથી Apps Script કોડ કોપી કરો.', 'success');
-                }
+                gsheetUrl = raw;
+                localStorage.setItem(GSHEET_URL_KEY, raw);
+                showToast('✅ Web App URL સેવ થઈ ગઈ! હવે સિંક કરી શકાય છે.', 'success');
                 updateGSheetUI();
             };
 
             function updateGSheetUI() {
-                const step2 = document.getElementById('gsheet-step2-container');
-                const guideBox = document.getElementById('gsheet-link-guidance-box');
                 const badge = document.getElementById('gsheet-status-badge');
-
-                if (!gsheetRawLink) {
-                    if (step2) step2.style.display = 'none';
-                    if (badge) {
-                        badge.className = 'gsheet-status-badge';
-                        badge.textContent = '⚪ લિંક સેવ નથી';
-                    }
-                    return;
-                }
-
-                if (step2) step2.style.display = 'block';
+                if (!badge) return;
 
                 if (gsheetUrl) {
-                    if (guideBox) guideBox.style.display = 'none';
-                    if (badge) {
-                        badge.className = 'gsheet-status-badge connected';
-                        const lastSync = localStorage.getItem(GSHEET_LASTSYNC_KEY);
-                        badge.textContent = lastSync ? `🟢 સિંક: ${lastSync}` : '🟢 Web App કનેક્ટેડ';
-                    }
+                    badge.className = 'gsheet-status-badge connected';
+                    const lastSync = localStorage.getItem(GSHEET_LASTSYNC_KEY);
+                    badge.textContent = lastSync ? `🟢 સિંક: ${lastSync}` : '🟢 Web App કનેક્ટેડ';
                 } else {
-                    if (guideBox) {
-                        guideBox.style.display = 'block';
-                        guideBox.innerHTML = 'ℹ️ તમે Google Sheet ની લિંક સેવ કરી છે. હવે નીચેનો <strong>Apps Script કોડ કોપી</strong> કરી Sheet માં Deploy કરો અને મળતી <strong>Web App URL (.../exec)</strong> ઉપર પેસ્ટ કરો.';
-                    }
-                    if (badge) {
-                        badge.className = 'gsheet-status-badge syncing';
-                        badge.textContent = '🟡 Web App URL બાકી';
-                    }
+                    badge.className = 'gsheet-status-badge';
+                    badge.textContent = '⚪ URL સેવ નથી';
                 }
             }
 
@@ -4041,7 +4009,7 @@
             };
 
             window.clearGSheetLink = function() {
-                openConfirmModal('શું તમે Google Sheet ની લિંક દૂર કરવા માંગો છો?', function() {
+                openConfirmModal('શું તમે Web App URL દૂર કરવા માંગો છો?', function() {
                     gsheetUrl = '';
                     gsheetRawLink = '';
                     localStorage.removeItem(GSHEET_URL_KEY);

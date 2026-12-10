@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.maashaktiappstudio.twa",
+      "sha256_cert_fingerprints": [
+        "B7:AA:C8:AF:44:C7:8F:98:34:7E:C1:BF:6E:1A:63:AE:DD:58:76:E0:5E:40:24:45:8D:4E:42:C9:A3:43:56:22"
+      ]
+    }
+  }
+]
